@@ -85,6 +85,7 @@ Load environment variables in `config
 
 ## Project Structure
 
+```projectStructure
 BAFMobileWright/
 ├── config/
 │ └── env.ts
@@ -97,3 +98,4 @@ BAFMobileWright/
 ├── package.json
 ├── package-lock.json
 └── tsconfig.json
+```
