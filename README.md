@@ -82,3 +82,18 @@ PASSWORD=your_password
 ### 2. Configure dotenv
 
 Load environment variables in `config
+
+## Project Structure
+
+BAFMobileWright/
+├── config/
+│ └── env.ts
+├── tests/
+│ ├── pages/
+│ ├── utils/
+│ └── Login.spec.ts(and another TC)
+├── .gitignore
+├── mobilewright.config.ts
+├── package.json
+├── package-lock.json
+└── tsconfig.json
