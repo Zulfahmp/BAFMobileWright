@@ -2,7 +2,7 @@ import { test, expect } from '@mobilewright/test';
 import { LoginPage } from './pages/LoginPage';
 import { env } from '../config/env';
 
-test('app launches and shows home screen', async ({ screen}) => {
+test('Login', async ({ screen}) => {
 
   const loginPage = new LoginPage(screen)
 

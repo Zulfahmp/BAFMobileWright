@@ -7,15 +7,16 @@ export class InputOTP{
 
     //Locators
     txtMasukanKodeOTP = ()=> this.screen.getByRole('text', { name: 'Masukkan Kode OTP' })
+    
     fieldOTP = ()=> this.screen.getByTestId('textInput')
 
     txtBerhasil = ()=> this.screen.getByText('Berhasil')
     btnOK = ()=> this.screen.getByLabel('OK')
     
     //Actions
-    async inputinOTP(){
+    async inputinOTP(string: String){
         await this.txtMasukanKodeOTP().exists()
-        const otp = await getOTP(env.No_HP)
+        const otp = await getOTP(string.toString())
         console.log('ini OTP nya:' + otp)
         for (let i = 0; i < otp.length; i++){
             await this.fieldOTP().nth(i).fill(otp[i].toString())

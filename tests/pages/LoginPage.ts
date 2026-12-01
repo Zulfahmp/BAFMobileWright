@@ -1,6 +1,7 @@
 import { Device, expect, Screen } from 'mobilewright';
 import { SendOTPPage } from './SendOTPPage';
 import { InputOTP } from './InputOTPPage';
+import { env } from '../../config/env';
 
 export class LoginPage {
     constructor(private screen: Screen) {}
@@ -40,7 +41,7 @@ export class LoginPage {
         if (lock == true){
             await this.btnYa().tap()
             await sendOTP.klikSendOTP()
-            await inputOTP.inputinOTP()
+            await inputOTP.inputinOTP(env.No_HP)
         }else{
             await this.txtBerhasil().exists()
             await this.txtAndaBerhasilMasuk().exists()

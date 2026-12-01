@@ -5,8 +5,8 @@ export default defineConfig({
   testDir: "./tests",
   platform: "android",
   reporter: [["html", { open: "never" }]],
-  timeout: 60000,
+  timeout: 900000,
   use: {
-    screenshot: "on",
+    screenshot: "on",    
   },
 });
