@@ -75,8 +75,14 @@ npm install dotenv
 Create a `.env` file in the project root directory:
 
 ```env
-NOHP=your_phone_number
-PASSWORD=your_password
+import dotenv from 'dotenv';
+
+dotenv.config()
+
+export const env = {
+No_HP: process.env.NOHP || your_phone_number,
+Password: process.env.PASSWORD || your_password
+}
 ```
 
 ### 2. Configure dotenv
