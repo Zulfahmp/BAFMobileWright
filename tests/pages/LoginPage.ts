@@ -2,9 +2,10 @@ import { Device, expect, Screen } from 'mobilewright';
 import { SendOTPPage } from './SendOTPPage';
 import { InputOTP } from './InputOTPPage';
 import { env } from '../../config/env';
+import { ActionLogger } from '../utils/ActionLogger';
 
 export class LoginPage {
-    constructor(private screen: Screen) {}
+    constructor(private screen: Screen, private logger: ActionLogger) {}
 
     //Locator
     phoneTB = ()=> this.screen.getByType('android.widget.EditText').nth(0)
@@ -21,16 +22,21 @@ export class LoginPage {
     btnTidak = ()=> this.screen.getByLabel('Tidak')
     btnYa = ()=> this.screen.getByLabel('Ya')
 
-    // Action
+    // Action    
     async login(phone: string, password: string, screen: Screen) {
-        await this.phoneTB().exists()
-        await this.passwordTB().exists()
-        await this.phoneTB().fill(phone);
-        await this.passwordTB().fill(password);
-        await this.screen.goBack()
-        await this.btnMasuk().exists()
-        await this.btnMasuk().tap();
-        await this.deviceLock(screen)
+        await this.logger.run(
+            'Fill Phone Number And Password',
+            [
+                ()=> this.phoneTB().exists(),
+                ()=> this.passwordTB().exists(),
+                ()=> this.phoneTB().fill(phone),
+                ()=> this.passwordTB().fill(password),
+                ()=> this.screen.goBack(),
+                ()=> this.btnMasuk().exists(),
+                ()=> this.btnMasuk().tap(),
+                ()=> this.deviceLock(screen)
+            ]
+        )
     }
 
     async deviceLock(screen: Screen){
@@ -39,13 +45,23 @@ export class LoginPage {
         const inputOTP = new InputOTP(screen)
         console.log("Status Device Lock : " + lock)
         if (lock == true){
-            await this.btnYa().tap()
-            await sendOTP.klikSendOTP()
-            await inputOTP.inputinOTP(env.No_HP)
+            await this.logger.run(
+                'Device Lock',
+                [
+                    ()=> this.btnYa().tap(),
+                    ()=> sendOTP.klikSendOTP(),
+                    ()=> inputOTP.inputinOTP(env.No_HP)
+                ]
+            )
         }else{
-            await this.txtBerhasil().exists()
-            await this.txtAndaBerhasilMasuk().exists()
-            await this.btnOK().tap()
+            await this.logger.run(
+                'Success Login',
+                [
+                    ()=> this.txtBerhasil().exists(),
+                    ()=> this.txtAndaBerhasilMasuk().exists(),
+                    ()=> this.btnOK().tap()
+                ]
+            )
         }
     }
 }

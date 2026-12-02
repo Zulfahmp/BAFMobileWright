@@ -5,6 +5,7 @@
   "devDependencies": {
     "@mobilewright/test": "^0.0.72",
     "@types/node": "^24.19.2",
+    "@types/pdfkit": "^0.17.7",
     "@types/pg": "^8.23.1",
     "mobilewright": "^0.0.72",
     "typescript": "^7.0.2"
@@ -14,6 +15,7 @@
   },
   "dependencies": {
     "dotenv": "^18.0.10",
+    "pdfkit": "^0.21.0",
     "pg": "^8.23.1"
   }
 }

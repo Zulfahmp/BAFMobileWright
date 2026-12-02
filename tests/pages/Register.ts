@@ -70,6 +70,7 @@ export class Register{
         await this.screen.goBack()
         await this.etKonfirmasiPass().fill('Bussan@100')
         await this.screen.goBack()
+        await this.screen.screenshot({path: 'screenshot/step-02.png'})
 
         // Tap Checkbox Tnc dan Button Lanjut
         await this.cbTnC().tap()
