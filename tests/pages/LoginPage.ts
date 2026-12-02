@@ -2,7 +2,7 @@ import { Device, expect, Screen } from 'mobilewright';
 import { SendOTPPage } from './SendOTPPage';
 import { InputOTP } from './InputOTPPage';
 import { env } from '../../config/env';
-import { ActionLogger } from '../utils/ActionLogger';
+import { ActionLogger } from '../utils/actionLogger';
 
 export class LoginPage {
     constructor(private screen: Screen, private logger: ActionLogger) {}
@@ -33,10 +33,10 @@ export class LoginPage {
                 ()=> this.passwordTB().fill(password),
                 ()=> this.screen.goBack(),
                 ()=> this.btnMasuk().exists(),
-                ()=> this.btnMasuk().tap(),
-                ()=> this.deviceLock(screen)
             ]
         )
+        await this.btnMasuk().tap()
+        await this.deviceLock(screen)
     }
 
     async deviceLock(screen: Screen){

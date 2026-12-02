@@ -1,7 +1,7 @@
 import PDFDocument from 'pdfkit';
 import fs from 'fs';
 import path from 'path';
-import { ActionResult } from './ActionLogger';
+import { ActionResult } from './actionLogger';
 
 export class PDFGenerator {
 
@@ -54,7 +54,7 @@ export class PDFGenerator {
         doc.fontSize(20)
             .fillColor('#163A70')
             .font('Helvetica-Bold')
-            .text('BAF AUTOMATION REPORT');
+            .text('BAF Mobile Automation Reports');
 
         doc.moveDown(0.5);
 
@@ -108,7 +108,13 @@ export class PDFGenerator {
             .text(
                 failed === 0
                     ? 'OVERALL RESULT: PASSED'
-                    : 'OVERALL RESULT: FAILED'
+                    : 'OVERALL RESULT: FAILED',
+                    50,
+                    doc.y,
+                    {
+                        width: 505,
+                        align: 'left'
+                    }
             );
 
         doc.moveDown();
@@ -116,7 +122,14 @@ export class PDFGenerator {
         // Action summary table
         doc.fontSize(13)
             .fillColor('#163A70')
-            .text('ACTION SUMMARY');
+            .text('ACTION SUMMARY',
+                50,
+                doc.y,
+                {
+                    width: 505,
+                    align: 'left'
+                }
+            );
 
         doc.moveDown(0.5);
 

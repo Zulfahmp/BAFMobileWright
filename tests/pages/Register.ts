@@ -1,10 +1,10 @@
 import { Screen } from "mobilewright";
 import { env } from "../../config/env";
-import { getOTP } from "../utils/otp";
 import { InputOTP } from "./InputOTPPage";
+import { ActionLogger } from "../utils/actionLogger";
 
 export class Register{
-    constructor(private screen: Screen){}
+    constructor(private screen: Screen, private logger: ActionLogger){}
 
     //Locators
     txtRegister = ()=> this.screen.getByRole('text', { name: 'Registrasi' })
@@ -52,29 +52,67 @@ export class Register{
     btnSelanjutnya = ()=> this.screen.getByLabel('Selanjutnya')
     btnLewati = ()=> this.screen.getByRole('text', { name: 'LEWATI' })
 
+    txtKonfirmasiNIK = ()=> this.screen.getByRole('text', { name: 'Konfirmasi NIK' })
+    btnOKNIK = ()=> this.screen.getByLabel('OK')
+
+    txtNikBerhasilDiSimpan = ()=> this.screen.getByRole('text', { name: 'NIK kamu berhasil disimpan' })
+    btnOKSccssNIK = ()=> this.screen.getByTestId('OK')
+
     async Register(screen: Screen){
-        // Verify text yang ada
-        await this.txtRegister().exists()
-        await this.txtHiBAF().exists()
-        await this.txtYuk().exists()
-        await this.txtSemuaKebutuhan().exists()
+        const inputOTPRegister = new InputOTP(screen)
 
-        // Isi No Hp dan Password
-        await this.etNoHp().fill(env.No_Regist)
-        await this.screen.goBack()
-        await this.etEmail().tap()
-        await this.email1().exists()
-        await this.email1().tap()
-        await this.etKodeRef().exists()
-        await this.etPassword().fill('Bussan@100')
-        await this.screen.goBack()
-        await this.etKonfirmasiPass().fill('Bussan@100')
-        await this.screen.goBack()
-        await this.screen.screenshot({path: 'screenshot/step-02.png'})
+        await this.logger.run(
+            'Verify Text',
+            [
+                // Verify text yang ada
+                ()=> this.txtRegister().exists(),
+                ()=> this.txtHiBAF().exists(),
+                ()=> this.txtYuk().exists(),
+                ()=> this.txtSemuaKebutuhan().exists()
+            ]
+        )
 
-        // Tap Checkbox Tnc dan Button Lanjut
-        await this.cbTnC().tap()
-        await this.btnLanjut().tap()
+        await this.logger.run(
+            'Isi Nomor Hp',
+            [
+                ()=> this.etNoHp().fill(env.No_Regist),
+                ()=> this.screen.goBack()
+            ]
+        )
+
+        await this.logger.run(
+            'Pilih Email',
+            [
+                ()=> this.etEmail().tap(),
+                ()=> this.email1().exists(),
+                ()=> this.email1().tap(),
+                ()=> this.etKodeRef().exists()
+            ]
+        )
+
+        await this.logger.run(
+            'Isi Password',
+            [
+                ()=> this.etPassword().fill('Bussan@100'),
+                ()=> this.screen.goBack()
+            ]
+        )
+
+        await this.logger.run(
+            'Isi Konfirmasi Password',
+            [
+                ()=> this.etKonfirmasiPass().fill('Bussan@100'),
+                ()=> this.screen.goBack()
+            ]
+        )
+
+        await this.logger.run(
+            'Checklist Checkbox TnC',
+            [
+                ()=> this.cbTnC().tap(),
+                ()=> this.btnLanjut().tap()
+            ]
+        )        
 
         // Jika popUp Simpan Sandi Ke Google Munculs
         const popUp = await this.gaje().exists() 
@@ -84,62 +122,115 @@ export class Register{
             console.log('ga muncul pop up Simpan sandi ke Google')
         }
 
-        // Verify text yang ada
-        await this.txtSelangkahLagi().exists()
-        await this.btnSms().exists()
-        await this.btnWA().exists()
+        await this.logger.run(
+            'Verify SendOTP Page',
+            [
+                ()=> this.txtSelangkahLagi().exists(),
+                ()=> this.btnSms().exists(),
+                ()=> this.btnWA().exists()
+            ]
+        )
 
-        // Tap button SMS
-        await this.btnSms().tap()
+        await this.logger.run(
+            'Klik Button Send OTP By SMS',
+            [
+                ()=> this.btnSms().tap()
+            ]
+        )
 
-        // Isi OTP
-        const inputOTPRegister = new InputOTP(screen)
-        await inputOTPRegister.inputinOTP(env.No_Regist)
+        await this.logger.run(
+            'Input OTP',
+            [
+                ()=> inputOTPRegister.inputinOTP(env.No_Regist)
+            ]
+        )
 
-        // Isi Nama Lengkap dll
-        await this.etNamaLengkap().exists()
-        await this.etKotaTinggal().exists()
-        await this.etTanggalLahir().exists()
+        await this.logger.run(
+            'Isi Nama Lengkap',
+            [
+                ()=> this.etNamaLengkap().exists(),
+                ()=> this.etKotaTinggal().exists(),
+                ()=> this.etTanggalLahir().exists(),
+                ()=> this.etNamaLengkap().fill('MobileWright Automation'),
+                ()=> this.screen.goBack()
+            ]
+        )
 
-        await this.etNamaLengkap().fill('MobileWright Automation')
-        await this.screen.goBack()
-        await this.etKotaTinggal().fill('Bekasi')
-        await this.valueBekasi().exists()
-        await this.screen.goBack()
-        await this.valueBekasi().tap()
-        await this.etTanggalLahir().tap()
+        await this.logger.run(
+            'Isi Kota Tinggal',
+            [
+                ()=> this.etKotaTinggal().fill('Bekasi'),
+                ()=> this.valueBekasi().exists(),
+                ()=> this.screen.goBack(),
+                ()=> this.valueBekasi().tap()
+            ]
+        )
 
-        await this.thn().exists()
-        await this.thn().tap()
+        await this.logger.run(
+            'Isi Tanggal Lahir',
+            [
+                ()=> this.etTanggalLahir().tap(),
 
-        await screen.swipe('down')
-        await this.thn1995().exists()
-        await this.thn1995().tap()
+                ()=> this.thn().exists(),
+                ()=> this.thn().tap(),
 
-        await this.tgl22().exists()
-        await this.tgl22().tap()
-        await this.btnOK().tap()
+                ()=> screen.swipe('down'),
+                ()=> this.thn1995().exists(),
+                ()=> this.thn1995().tap(),
 
-        await this.cbTnc2().tap()
-        await this.btnDaftar().tap()
+                ()=> this.tgl22().exists(),
+                ()=> this.tgl22().tap(),
+                ()=> this.btnOK().tap()
+            ]
+        )
 
-        await this.txtYeay().exists()
-        await this.txtSelemat().exists()
+        await this.logger.run(
+            'Checklist Checkbox TnC',
+            [
+                ()=> this.cbTnc2().tap()
+            ]
+        )
+
+        await this.logger.run(
+            'Klik Button Daftar Dan Berhasil Register',
+            [
+                ()=> this.btnDaftar().tap(),
+
+                ()=> this.txtYeay().exists(),
+                ()=> this.txtSelemat().exists()  
+            ]
+        )
         await this.btnOK2().tap()
-
         await this.txtMasukkanNIK().exists()
 
         const randomAja = Math.floor(Math.random() *2) + 1;
         console.log(randomAja)
 
         if (randomAja == 1){
-            await this.etMasukkanNIK().fill(env.Nik)
-            await screen.goBack()
-            await this.btnSelanjutnya().tap()
+            await this.logger.run(
+                'Isi NIK',
+                [
+                    ()=> this.etMasukkanNIK().fill(env.Nik),
+                    ()=> screen.goBack(),
+                    ()=> this.btnSelanjutnya().tap(),
+                    ()=> this.txtKonfirmasiNIK().exists()
+                ]
+            )
+            await this.btnOKNIK().tap()
+            await this.logger.run(
+                'Berhasil Input NIK',
+                [
+                    ()=> this.txtNikBerhasilDiSimpan().exists(),
+                ]
+            )
+            await this.btnOKSccssNIK().tap()            
         }else{
-            await this.btnLewati().tap()
+            await this.logger.run(
+                'Lewati Isi NIK',
+                [
+                    ()=> this.btnLewati().tap()
+                ]
+            )
         }
-
-
     }
 }

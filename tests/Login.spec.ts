@@ -1,10 +1,10 @@
 import { test, expect } from '@mobilewright/test';
 import { LoginPage } from './pages/LoginPage';
 import { env } from '../config/env';
-import { ActionLogger } from './utils/ActionLogger';
+import { ActionLogger } from './utils/actionLogger';
 import { PDFGenerator } from './utils/PDFGenerator';
 
-test('Login', async ({ screen}) => {
+test('TC_Login', async ({ screen}) => {
 
   const logger = new ActionLogger()
   const pdfGenerator = new PDFGenerator()
@@ -25,8 +25,8 @@ test('Login', async ({ screen}) => {
 
     const pdf = await pdfGenerator.generate(
       result,
-      'TC_Login_001',
-      'ini di isi apa?'
+      'TC_Login',
+      './reports'
     )
 
     console.log('PDF Report Generated:' , pdf)

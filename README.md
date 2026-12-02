@@ -88,6 +88,7 @@ Password: process.env.PASSWORD || your_password
 ### 2. Configure dotenv
 
 Load environment variables in `config
+"Isi Env Bisa ditanyakan"
 
 ## Project Structure
 
