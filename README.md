@@ -68,6 +68,12 @@ Install dotenv to manage environment variables:
 npm install dotenv
 ```
 
+### 5. Install pdfkit
+
+```bash
+npm install pdfkit
+```
+
 ## Environment Configuration
 
 ### 1. Create .env File
