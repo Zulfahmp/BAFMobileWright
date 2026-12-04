@@ -2,6 +2,7 @@ import { Screen } from "mobilewright";
 import { env } from "../../config/env";
 import { InputOTP } from "./InputOTPPage";
 import { ActionLogger } from "../utils/actionLogger";
+import { InputNIKPage } from "./InputNIKPage";
 
 export class Register{
     constructor(private screen: Screen, private logger: ActionLogger){}
@@ -59,10 +60,16 @@ export class Register{
     btnOKSccssNIK = ()=> this.screen.getByTestId('OK')
 
     async Register(screen: Screen){
+        const logger = new ActionLogger()
         const inputOTPRegister = new InputOTP(screen)
+        const inputNIK = new InputNIKPage(screen, logger)
+
+        await screen.getByTestId('btnHomeAkun').exists();
+        await screen.getByTestId('btnHomeAkun').tap()
+        await screen.getByLabel('Daftar').tap()
 
         await this.logger.run(
-            'Verify Text',
+            'Verify Register Page 1',
             [
                 // Verify text yang ada
                 ()=> this.txtRegister().exists(),
@@ -203,7 +210,9 @@ export class Register{
         await this.btnOK2().tap()
         await this.txtMasukkanNIK().exists()
 
-        const randomAja = Math.floor(Math.random() *2) + 1;
+        // const randomAja = Math.floor(Math.random() *2) + 1;
+        // const randomAja = 2
+        let randomAja = 2
         console.log(randomAja)
 
         if (randomAja == 1){
@@ -228,7 +237,8 @@ export class Register{
             await this.logger.run(
                 'Lewati Isi NIK',
                 [
-                    ()=> this.btnLewati().tap()
+                    ()=> this.btnLewati().tap(),
+                    ()=> inputNIK.InputNIK(screen)
                 ]
             )
         }

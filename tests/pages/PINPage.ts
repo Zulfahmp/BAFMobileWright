@@ -77,7 +77,7 @@ export class PinPage{
             'Input OTP PIN',
             [
                 ()=> this.txtMasukanOTP().exists(),
-                ()=> inputOTPPIN.inputinOTP(env.NOHP_PIN)
+                ()=> inputOTPPIN.inputinOTP(env.No_Regist)
             ]
         )
         
