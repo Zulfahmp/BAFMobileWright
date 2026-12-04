@@ -4,6 +4,11 @@ import { env } from '../config/env';
 import { ActionLogger } from './utils/actionLogger';
 import { PDFGenerator } from './utils/PDFGenerator';
 
+test.use({
+  video: 'on',
+  screenshot: 'on'
+})
+
 test('TC_Login', async ({ screen}) => {
 
   const logger = new ActionLogger()
