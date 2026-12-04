@@ -1,8 +1,8 @@
 import { test } from "@mobilewright/test";
-import { HomePage } from "./pages/Homepage";
-import { ActionLogger } from "./utils/actionLogger";
-import { BAFPointsPage } from "./pages/BAFPointsPage";
-import { PDFGenerator } from "./utils/PDFGenerator";
+import { HomePage } from "../pages/Homepage";
+import { ActionLogger } from "../utils/actionLogger";
+import { BAFPointsPage } from "../pages/BAFPointsPage";
+import { PDFGenerator } from "../utils/PDFGenerator";
 
 test.use({
     video: 'on',

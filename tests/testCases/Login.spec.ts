@@ -1,8 +1,8 @@
 import { test, expect } from '@mobilewright/test';
-import { LoginPage } from './pages/LoginPage';
-import { env } from '../config/env';
-import { ActionLogger } from './utils/actionLogger';
-import { PDFGenerator } from './utils/PDFGenerator';
+import { LoginPage } from '../pages/LoginPage';
+import { env } from '../../config/env';
+import { ActionLogger } from '../utils/actionLogger';
+import { PDFGenerator } from '../utils/PDFGenerator';
 
 test.use({
   video: 'on',

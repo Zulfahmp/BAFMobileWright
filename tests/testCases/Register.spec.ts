@@ -1,7 +1,7 @@
 import { test, expect } from "@mobilewright/test";
-import { Register } from "./pages/Register";
-import { ActionLogger } from "./utils/actionLogger";
-import { PDFGenerator } from "./utils/PDFGenerator";
+import { Register } from "../pages/Register";
+import { ActionLogger } from "../utils/actionLogger";
+import { PDFGenerator } from "../utils/PDFGenerator";
 
 test.use({
     video: 'on',

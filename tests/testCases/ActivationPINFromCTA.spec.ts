@@ -1,8 +1,8 @@
 import { test } from "@mobilewright/test";
 import { Screen } from "mobilewright";
-import { ActionLogger } from "./utils/actionLogger";
-import { PDFGenerator } from "./utils/PDFGenerator";
-import { PinPage } from "./pages/PINPage";
+import { ActionLogger } from "../utils/actionLogger";
+import { PDFGenerator } from "../utils/PDFGenerator";
+import { PinPage } from "../pages/PINPage";
 
 test.use({
   video: 'on',

@@ -1,5 +1,5 @@
-import { getOTP } from "./utils/otp";
-import { env } from "../config/env";
+import { getOTP } from "../utils/otp";
+import { env } from "../../config/env";
 
 const phone = '082327270735'
 

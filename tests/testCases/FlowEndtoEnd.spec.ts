@@ -1,8 +1,8 @@
 import { test } from "@mobilewright/test";
-import { ActionLogger } from "./utils/actionLogger";
-import { Register } from "./pages/Register";
-import { PinPage } from "./pages/PINPage";
-import { PDFGenerator } from "./utils/PDFGenerator";
+import { ActionLogger } from "../utils/actionLogger";
+import { Register } from "../pages/Register";
+import { PinPage } from "../pages/PINPage";
+import { PDFGenerator } from "../utils/PDFGenerator";
 
 test('Flow End to End', async({screen})=>{
 
